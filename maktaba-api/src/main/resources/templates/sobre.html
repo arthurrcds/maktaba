@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Conheça o Maktaba</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" th:href="@{/css/maktaba.css}"/>
+</head>
+<body>
+<nav class="navbar navbar-custom">
+    <a class="navbar-brand" href="/sobre">Maktaba</a>
+    <div class="d-flex gap-2">
+        <a href="/usuarios/login" class="btn btn-outline-bege btn-sm">Entrar</a>
+        <a href="/usuarios/cadastro" class="btn btn-bege btn-sm">Cadastrar-se</a>
+    </div>
+</nav>
+
+<section class="hero">
+    <h1 class="display-3">Sua estante começa aqui</h1>
+    <p>Receba livros selecionados para você todo mês.</p>
+    <div class="d-flex justify-content-center gap-3 flex-wrap">
+        <a href="/usuarios/login" class="btn btn-bege">Entrar</a>
+        <a href="/usuarios/cadastro" class="btn btn-outline-bege">Cadastrar-se</a>
+    </div>
+</section>
+
+<div class="container py-5">
+    <h2 class="text-center mb-2 fw-bold">Nossos planos</h2>
+    <p class="text-center text-muted-custom mb-5">Escolha o plano que melhor combina com sua rotina de leitura.</p>
+    <div class="row g-4 justify-content-center">
+        <div class="col-md-3 col-sm-6">
+            <div class="plano-card text-center p-4 h-100 d-flex flex-column">
+                <h4 class="fw-bold mb-0">Básico</h4>
+                <h5 class="text-muted-custom mb-2">Plano 1</h5>
+                <div class="preco">R$19,90</div>
+                <ul class="list-unstyled text-start small mt-3 flex-grow-1">
+                    <li class="py-1 border-bottom">✓ 1 livro por mês</li>
+                    <li class="py-1 border-bottom">✓ Acesso ao catálogo</li>
+                    <li class="py-1 border-bottom">✓ Suporte por e-mail</li>
+                    <li class="py-1">✓ Cancele quando quiser</li>
+                </ul>
+                <a href="/usuarios/cadastro" class="btn btn-vinho mt-3">Assinar</a>
+            </div>
+        </div>
+        <div class="col-md-3 col-sm-6">
+            <div class="plano-card destaque text-center p-4 h-100 d-flex flex-column">
+                <h4 class="fw-bold mb-0">Standard</h4>
+                <h5 class="mb-2" style="opacity: 0.85;">Plano 2</h5>
+                <div class="preco">R$34,90</div>
+                <ul class="list-unstyled text-start small mt-3 flex-grow-1">
+                    <li class="py-1 border-bottom">✓ 2 livros por mês</li>
+                    <li class="py-1 border-bottom">✓ Acesso ao catálogo</li>
+                    <li class="py-1 border-bottom">✓ Suporte prioritário</li>
+                    <li class="py-1">✓ Cancele quando quiser</li>
+                </ul>
+                <a href="/usuarios/cadastro" class="btn btn-bege mt-3">Assinar</a>
+            </div>
+        </div>
+        <div class="col-md-3 col-sm-6">
+            <div class="plano-card text-center p-4 h-100 d-flex flex-column">
+                <h4 class="fw-bold mb-0">Premium</h4>
+                <h5 class="text-muted-custom mb-2">Plano 3</h5>
+                <div class="preco">R$49,90</div>
+                <ul class="list-unstyled text-start small mt-3 flex-grow-1">
+                    <li class="py-1 border-bottom">✓ 4 livros por mês</li>
+                    <li class="py-1 border-bottom">✓ Acesso ao catálogo</li>
+                    <li class="py-1 border-bottom">✓ Suporte 24/7</li>
+                    <li class="py-1">✓ Cancele quando quiser</li>
+                </ul>
+                <a href="/usuarios/cadastro" class="btn btn-vinho mt-3">Assinar</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <p>© 2026 Maktaba — Todos os direitos reservados</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

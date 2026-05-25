@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard Admin - Maktaba</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" th:href="@{/css/maktaba.css}"/>
+    <style>
+        .stat-ativas { border-left: 4px solid var(--sucesso); }
+        .stat-pausadas { border-left: 4px solid var(--aviso); }
+        .stat-canceladas { border-left: 4px solid var(--perigo); }
+        .stat-faturamento { border-left: 4px solid var(--vinho); }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-custom">
+    <a class="navbar-brand" href="/">Maktaba — Admin</a>
+    <div class="d-flex gap-2 flex-wrap">
+        <a href="/" class="btn btn-outline-bege btn-sm">Home</a>
+        <a href="/livros/admin/novo" class="btn btn-outline-bege btn-sm">Novo Livro</a>
+        <form action="/logout" method="post" class="d-inline">
+            <button class="btn btn-danger-custom btn-sm">Sair</button>
+        </form>
+    </div>
+</nav>
+
+<div class="container py-5">
+    <h2 class="fw-bold mb-1">Dashboard Administrativo</h2>
+    <p class="text-muted-custom mb-4">Visão geral das assinaturas e do catálogo.</p>
+
+    <div class="row g-4 mb-4">
+        <div class="col-md-3 col-sm-6">
+            <div class="card-stat stat-ativas text-center fade-up">
+                <h1 style="color: var(--sucesso);" th:text="${ativas}">0</h1>
+                <p class="text-muted-custom mb-0 small">Assinaturas Ativas</p>
+            </div>
+        </div>
+        <div class="col-md-3 col-sm-6">
+            <div class="card-stat stat-pausadas text-center fade-up">
+                <h1 style="color: var(--aviso);" th:text="${pausadas}">0</h1>
+                <p class="text-muted-custom mb-0 small">Assinaturas Pausadas</p>
+            </div>
+        </div>
+        <div class="col-md-3 col-sm-6">
+            <div class="card-stat stat-canceladas text-center fade-up">
+                <h1 style="color: var(--perigo);" th:text="${canceladas}">0</h1>
+                <p class="text-muted-custom mb-0 small">Assinaturas Canceladas</p>
+            </div>
+        </div>
+        <div class="col-md-3 col-sm-6">
+            <div class="card-stat stat-faturamento text-center fade-up">
+                <h1 class="text-vinho">R$<span th:text="${faturamento}">0</span></h1>
+                <p class="text-muted-custom mb-0 small">Faturamento Mensal</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4 mb-4">
+        <div class="col-md-6">
+            <div class="card-stat text-center fade-up">
+                <h1 class="text-marrom" th:text="${totalUsuarios}">0</h1>
+                <p class="text-muted-custom mb-0 small">Total de Usuários</p>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card-stat text-center fade-up">
+                <h1 class="text-marrom" th:text="${totalLivros}">0</h1>
+                <p class="text-muted-custom mb-0 small">Livros no Catálogo</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="card-custom fade-up">
+        <div class="card-header-custom"><h5>Lista de Assinaturas</h5></div>
+        <div class="table-responsive">
+            <table class="table table-custom mb-0">
+                <thead>
+                <tr>
+                    <th>Usuário</th>
+                    <th>Plano</th>
+                    <th>Status</th>
+                    <th>Início</th>
+                    <th>Renovação</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="assinatura : ${assinaturas}">
+                    <td th:text="${assinatura.usuario.nome}"></td>
+                    <td><span class="badge-genero" th:text="${assinatura.plano}"></span></td>
+                    <td>
+                        <span class="badge"
+                              th:classappend="${assinatura.status == 'ATIVA'} ? 'badge-ativa' : (${assinatura.status == 'CANCELADA'} ? 'badge-cancelada' : 'badge-pausada')"
+                              th:text="${assinatura.status}"></span>
+                    </td>
+                    <td th:text="${assinatura.dataInicio}"></td>
+                    <td th:text="${assinatura.dataRenovacao}"></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

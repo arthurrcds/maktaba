@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Maktaba - Login</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" th:href="@{/css/maktaba.css}"/>
+</head>
+<body class="layout-split">
+<aside class="lado-esquerdo">
+    <div class="logo">Maktaba</div>
+    <p class="text-center mb-4 text-bege" style="opacity: 0.85;">Escolha seu plano e mergulhe na leitura</p>
+    <div class="d-flex flex-column gap-2 w-100" style="max-width: 220px;">
+        <a href="/sobre" class="plano-btn text-center">Básico</a>
+        <a href="/sobre" class="plano-btn text-center">Standard</a>
+        <a href="/sobre" class="plano-btn text-center">Premium</a>
+    </div>
+</aside>
+
+<main class="lado-direito">
+    <div class="card-login fade-up">
+        <h2 class="fw-bold">Entre na sua conta</h2>
+
+        <form action="/usuarios/login" method="post">
+            <input type="text" name="username" class="form-control mb-3" placeholder="Nome de usuário" required/>
+            <input type="password" name="password" class="form-control mb-3" placeholder="Senha" required/>
+            <div class="text-center mt-3">
+                <button type="submit" class="btn btn-vinho px-5">Entrar</button>
+            </div>
+        </form>
+
+        <p class="text-center mt-4 mb-1 small">
+            <a href="/recuperar-senha" class="text-vinho text-decoration-none">Esqueci minha senha</a>
+        </p>
+        <p class="text-center mb-0 small">
+            <a href="/usuarios/cadastro" class="text-vinho text-decoration-none">Novo por aqui? Cadastre-se</a>
+        </p>
+    </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

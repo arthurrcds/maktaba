@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Contrato de Assinatura - Maktaba</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" th:href="@{/css/maktaba.css}"/>
+    <style>
+        .contrato-texto {
+            height: 320px;
+            overflow-y: auto;
+            background-color: var(--bege-claro);
+            border-radius: 12px;
+            padding: 20px;
+            border: 1px solid rgba(107, 15, 26, 0.1);
+        }
+        .contrato-texto h6 { margin-top: 14px; color: var(--marrom); }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-custom">
+    <a class="navbar-brand" href="/">Maktaba</a>
+    <a href="/assinatura/planos" class="btn btn-outline-bege btn-sm">← Voltar aos planos</a>
+</nav>
+
+<div class="container py-5" style="max-width: 720px;">
+    <div class="card-custom fade-up">
+        <div class="card-header-custom">
+            <h4>Contrato de Assinatura — <span th:text="${plano}"></span></h4>
+        </div>
+        <div class="card-body p-4">
+            <p class="text-muted-custom mb-3">Leia atentamente os termos antes de confirmar.</p>
+
+            <div class="contrato-texto mb-4">
+                <h5>Termos e Condições do Plano <span th:text="${plano}"></span></h5>
+                <p>Este contrato estabelece os termos e condições para a assinatura do serviço Maktaba.</p>
+
+                <h6>1. Objeto do Contrato</h6>
+                <p>O assinante terá direito ao recebimento mensal de livros conforme o plano escolhido:</p>
+                <ul>
+                    <li th:if="${plano == 'BASICO'}">Plano Básico: 1 livro por mês — R$19,90/mês</li>
+                    <li th:if="${plano == 'STANDARD'}">Plano Standard: 2 livros por mês — R$34,90/mês</li>
+                    <li th:if="${plano == 'PREMIUM'}">Plano Premium: 4 livros por mês — R$49,90/mês</li>
+                </ul>
+
+                <h6>2. Vigência</h6>
+                <p>A assinatura é mensal e renovada automaticamente todo mês na data de início.</p>
+
+                <h6>3. Cancelamento</h6>
+                <p>O assinante pode cancelar ou pausar sua assinatura a qualquer momento pelo painel de controle, sem multa.</p>
+
+                <h6>4. Pagamento</h6>
+                <p>O pagamento será realizado mensalmente na data de renovação. O não pagamento resultará na suspensão automática da assinatura.</p>
+
+                <h6>5. Entrega</h6>
+                <p>Os livros serão enviados para o endereço cadastrado em até 10 dias úteis após a confirmação do pagamento.</p>
+
+                <h6>6. Curadoria</h6>
+                <p>Os livros são selecionados com base nos gêneros literários informados pelo assinante no cadastro.</p>
+
+                <h6>7. Política de Privacidade</h6>
+                <p>Os dados do assinante serão utilizados exclusivamente para fins de entrega e comunicação relacionados ao serviço Maktaba.</p>
+            </div>
+
+            <div class="form-check mb-4">
+                <input class="form-check-input" type="checkbox" id="aceite" onchange="toggleBotao()"/>
+                <label class="form-check-label" for="aceite">Li e aceito os termos e condições do contrato.</label>
+            </div>
+
+            <div class="d-flex gap-3 flex-wrap">
+                <form action="/assinatura/confirmar" method="post" class="flex-grow-1">
+                    <input type="hidden" name="plano" th:value="${plano}"/>
+                    <button id="btnAceitar" class="btn btn-success-custom w-100" disabled>Aceitar e Assinar</button>
+                </form>
+                <a href="/assinatura/planos" class="btn btn-danger-custom text-decoration-none d-flex align-items-center justify-content-center flex-grow-1">Recusar</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function toggleBotao() {
+        const checkbox = document.getElementById('aceite');
+        const botao = document.getElementById('btnAceitar');
+        botao.disabled = !checkbox.checked;
+    }
+</script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
